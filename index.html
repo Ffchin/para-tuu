@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Corazón</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffc0cb; /* Fondo Rosa */
+        }
+
+        /* Lluvia de flores */
+        .falling-flower {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Contenedores Principales */
+        .screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        #segunda-pantalla {
+            display: none;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Títulos y Elementos */
+        h1 {
+            color: #d1105a;
+            font-size: 2.5rem;
+            margin: 10px;
+            text-shadow: 2px 2px white;
+        }
+
+        .girasol-grande {
+            font-size: 70px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* La Rosa Gigante de fondo en la frase */
+        .contenedor-frase {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .rosa-fondo {
+            position: absolute;
+            font-size: 250px;
+            opacity: 0.2; /* Difuminada para que no tape el texto */
+            z-index: -1;
+        }
+
+        .frase {
+            font-size: 1.2rem;
+            color: #4a001f;
+            background: rgba(255, 255, 255, 0.6); /* Fondo blanco traslúcido */
+            padding: 25px;
+            border-radius: 25px;
+            line-height: 1.5;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Botón adaptable */
+        button {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            background-color: #ffeb3b;
+            color: #5c4d00;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 6px #fbc02d;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px #fbc02d;
+        }
+
+        /* Ajustes para pantallas muy pequeñas */
+        @media (max-width: 400px) {
+            h1 { font-size: 2rem; }
+            .frase { font-size: 1.1rem; padding: 15px; }
+            .rosa-fondo { font-size: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="primera-pantalla" class="screen">
+        <h1>HOLA CORAZÓN</h1>
+        <div class="girasol-grande">🌻</div>
+        <button onclick="mostrarMensaje()">Entrar</button>
+    </div>
+
+    <div id="segunda-pantalla" class="screen">
+        <div class="contenedor-frase">
+            <div class="rosa-fondo">🌹</div>
+            <p class="frase">
+                “Feliz 14 de febrero. Hoy quiero agradecerte por estar en mi vida, por cada risa compartida, por cada conversación que se queda en el corazón y por esa manera tan tuya de hacer que todo se sienta más ligero. Hay personas que simplemente llegan… y hacen que los días sean más bonitos. Tú eres una de ellas.” ✨
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let intervalId;
+
+        function crearFlor(emoji) {
+            const flor = document.createElement('div');
+            flor.classList.add('falling-flower');
+            flor.innerText = emoji;
+            flor.style.left = Math.random() * 100 + "vw";
+            flor.style.fontSize = Math.random() * 25 + 15 + "px";
+            flor.style.animationDuration = Math.random() * 3 + 3 + "s";
+            
+            document.body.appendChild(flor);
+
+            setTimeout(() => {
+                flor.remove();
+            }, 6000);
+        }
+
+        function lluviaIncial() {
+            // Solo rosas al principio
+            intervalId = setInterval(() => crearFlor('🌹'), 400);
+        }
+
+        function mostrarMensaje() {
+            document.getElementById('primera-pantalla').style.display = 'none';
+            document.getElementById('segunda-pantalla').style.display = 'flex';
+            
+            clearInterval(intervalId); 
+            // Lluvia mixta constante
+            setInterval(() => {
+                const flores = ['🌻', '🌹', '🌸', '🌷'];
+                const randomFlor = flores[Math.floor(Math.random() * flores.length)];
+                crearFlor(randomFlor);
+            }, 250);
+        }
+
+        lluviaIncial();
+    </script>
+</body>
+</html>
